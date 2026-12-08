@@ -16,45 +16,26 @@ import { VenueSection } from "@/components/VenueSection";
 import { wedding } from "@/config/wedding";
 // import { Countdown } from "@/components/Countdown";
 
-const title = `${wedding.bride.firstName} & ${wedding.groom.firstName} — Wedding Invitation`;
+const title = `${wedding.bride.fullName} & ${wedding.groom.fullName} — Nikkah Invitation`;
 
-const description = `Join us to celebrate the ${wedding.welcomeTitle} of ${wedding.bride.firstName} and ${wedding.groom.firstName} on ${wedding.date}. Open the envelope for details, timings, venue and RSVP.`;
+const description = `With the blessings of Allah, you are invited to the Nikkah of ${wedding.bride.fullName} and ${wedding.groom.fullName} on ${wedding.date} at ${wedding.venue.name}, Lahore. Open the envelope for details, timings and directions.`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title },
-
-      {
-        name: "description",
-        content: description,
-      },
-
-      {
-        property: "og:title",
-        content: title,
-      },
-
-      {
-        property: "og:description",
-        content: description,
-      },
-
-      {
-        property: "og:type",
-        content: "website",
-      },
-
-      {
-        name: "twitter:card",
-        content: "summary_large_image",
-      },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
     ],
   }),
 
   component: Index,
 });
-
 function Index() {
   const [introDone, setIntroDone] = useState(false);
 
