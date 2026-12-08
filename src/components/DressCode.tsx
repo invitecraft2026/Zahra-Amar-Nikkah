@@ -15,16 +15,16 @@ export function DressCode() {
         <Reveal delay={0.1}>
           <img
             src={partyImg}
-            alt="Wedding party in burgundy, blush and champagne under a floral arch"
+            alt="Wedding party in golden, cream, bronze and maroon attire"
             loading="lazy"
             width={1100}
             height={1459}
-            className="mx-auto mt-8 h-auto w-full mix-blend-multiply drop-shadow-[0_10px_18px_rgba(77,31,41,0.12)]"
+            className="mx-auto -mt-[18%] h-auto w-full mix-blend-multiply drop-shadow-[0_10px_18px_rgba(77,31,41,0.12)]"
           />
         </Reveal>
 
         <Reveal delay={0.2}>
-          <p className="mx-auto mt-6 max-w-xs font-serif text-base italic leading-relaxed text-[#513640] sm:text-lg">
+          <p className="mx-auto -mt-[4%] max-w-xs font-serif text-base italic leading-relaxed text-[#513640] sm:text-lg">
             {wedding.dressCode.description}
           </p>
         </Reveal>

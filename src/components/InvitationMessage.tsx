@@ -5,13 +5,16 @@ import swanIllustration from "@/assets/swan-illustration.png";
 
 import { Reveal } from "./Reveal";
 
+/** Urdu text needs the Nastaliq font and much taller line spacing */
+const urduFont = '"Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif';
+
 export function InvitationMessage() {
   return (
     <section className="bg-[#f2ebe1] px-6 py-14 sm:py-24">
       <div className="mx-auto flex max-w-md flex-col items-center text-center">
         {/* Swan illustration.
             mix-blend-multiply makes the image's light background disappear
-            into the page color, so only the burgundy lines show. */}
+            into the page color, so only the lines show. */}
         <Reveal>
           <img
             src={swanIllustration}
@@ -37,16 +40,26 @@ export function InvitationMessage() {
           </p>
         </Reveal>
 
-        {/* Invitation message */}
+        {/* Invitation message (Urdu, right to left) */}
         <Reveal delay={0.2}>
-          <p className="mx-auto mt-6 max-w-sm text-[0.95rem] leading-[1.8] text-[#513640] sm:text-base">
+          <p
+            dir="rtl"
+            lang="ur"
+            className="mx-auto mt-8 max-w-sm text-[1rem] text-[#513640] sm:text-[1.1rem]"
+            style={{ fontFamily: urduFont, lineHeight: 2.4 }}
+          >
             {wedding.invitationMessage}
           </p>
         </Reveal>
 
-        {/* Quote (delete this block if you want it even simpler) */}
+        {/* Quote (Urdu, right to left) */}
         <Reveal delay={0.26}>
-          <p className="font-script mx-auto mt-6 max-w-sm text-xl italic leading-relaxed text-[#702b3b] sm:text-2xl">
+          <p
+            dir="rtl"
+            lang="ur"
+            className="mx-auto mt-6 max-w-sm text-[0.95rem] text-[#702b3b] sm:text-[1.05rem]"
+            style={{ fontFamily: urduFont, lineHeight: 2.4 }}
+          >
             {wedding.quote}
           </p>
         </Reveal>

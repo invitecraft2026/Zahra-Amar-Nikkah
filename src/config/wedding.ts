@@ -1,9 +1,12 @@
 /**
  * CENTRAL WEDDING CONFIGURATION
  * Every editable detail of the invitation lives here.
- * Temporary placeholder details (couple initials: A & B).
- * Replace the values below with the real wedding details.
+ * Couple: Syeda Wafa Zahra & Syed M. Irtaza Amar (Z & A)
+ * 
+ * 
  */
+
+import musicFile from "@/assets/music.mp3";
 
 export type WeddingEvent = {
   id: string;
@@ -16,164 +19,120 @@ export type WeddingEvent = {
 
 export const wedding = {
   bride: {
-    firstName: "Amelia",
-    fullName: "Amelia Anderson",
-    parents: "Daughter of Mr. Arthur Anderson & Mrs. Alice Anderson",
+    firstName: "Wafa",
+    fullName: "Syeda Wafa Zahra",
+    /** Add parents' names when the client shares them, e.g. "Daughter of Mr. ... & Mrs. ..." */
+    parents: "",
   },
 
   groom: {
-    firstName: "Benjamin",
-    fullName: "Benjamin Brooks",
-    parents: "Son of Mr. Bernard Brooks & Mrs. Beatrice Brooks",
+    firstName: "Irtaza",
+    fullName: "Syed M. Irtaza Amar",
+    /** Add parents' names when the client shares them, e.g. "Son of Mr. ... & Mrs. ..." */
+    parents: "",
   },
 
-  initials: "A & B",
+  initials: "Z & A",
 
   /** Human readable date + time */
-  date: "Saturday, 15 May 2027",
+  date: "Saturday, 19 December 2026",
 
   dayName: "Saturday",
-  dayNumber: "15",
-  monthName: "May",
-  year: "2027",
+  dayNumber: "19",
+  monthName: "December",
+  year: "2026",
 
-  time: "4:00 PM onwards",
+  time: "Arrival 1:00 PM · Nikkah at 1:30 PM sharp",
 
-  /** Used by countdown + calendar */
-  dateISO: "2027-05-15T16:00:00",
-  endISO: "2027-05-15T22:00:00",
+  /** Used by countdown + calendar (ceremony start; end time is an assumption) */
+  dateISO: "2026-12-19T13:30:00",
+  endISO: "2026-12-19T16:00:00",
 
   welcomeLine: "Together with our families",
 
-  welcomeTitle: "Wedding Ceremony",
+  welcomeTitle: "Nikkah Ceremony",
 
   welcomeJoin: "of",
 
   venue: {
-    name: "The Aurelia Bay Estate",
-    address: "Lakeview Road, Kakkanad, Kochi, Kerala 682030",
-    mapsQuery: "The Aurelia Bay Estate, Kakkanad, Kochi",
+    name: "Anjuman-e-Mohammadi",
+    address: "94 E/1 Hali Road, Block E1, Gulberg III, Lahore, Pakistan",
+    mapsQuery: "Anjuman-e-Mohammadi, 94 E/1 Hali Road, Gulberg III, Lahore",
   },
 
   events: [
     {
-      id: "welcome",
-      title: "Welcome Drinks",
-      date: "Friday, 14 May 2027",
-      time: "6:30 PM",
-      venue: "The Aurelia Bay Estate, Lawn",
-      icon: "lantern",
-    },
-
-    {
-      id: "ceremony",
-      title: "Wedding Ceremony",
-      date: "Saturday, 15 May 2027",
-      time: "4:00 PM",
-      venue: "The Aurelia Bay Estate",
+      id: "nikkah",
+      title: "Nikkah Ceremony",
+      date: "Saturday, 19 December 2026",
+      time: "1:30 PM sharp (arrival at 1:00 PM)",
+      venue: "Anjuman-e-Mohammadi, Gulberg III, Lahore",
       icon: "crescent",
-    },
-
-    {
-      id: "reception",
-      title: "Reception",
-      date: "Saturday, 15 May 2027",
-      time: "5:30 PM",
-      venue: "The Aurelia Bay Estate, Ballroom",
-      icon: "rings",
-    },
-
-    {
-      id: "brunch",
-      title: "Farewell Brunch",
-      date: "Sunday, 16 May 2027",
-      time: "10:30 AM",
-      venue: "The Aurelia Bay Estate, Terrace",
-      icon: "dinner",
     },
   ] satisfies WeddingEvent[],
 
   dressCode: {
     description:
-      "We invite you to celebrate with us in elegant attire inspired by soft, romantic and earthy tones.",
+      "We invite you to celebrate with us in elegant, modest attire inspired by golden, cream, bronze and maroon tones.",
 
     colors: [
       {
-        name: "Ivory",
-        hex: "#F8F3E9",
+        name: "Cream",
+        hex: "#F5ECD7",
       },
       {
-        name: "Champagne",
-        hex: "#D9C19C",
+        name: "Champagne Gold",
+        hex: "#D4AF37",
       },
       {
-        name: "Dusty Rose",
-        hex: "#CFA6A3",
+        name: "Antique Gold",
+        hex: "#B8913A",
       },
       {
-        name: "Burgundy",
-        hex: "#6B2637",
+        name: "Bronze",
+        hex: "#8C6239",
       },
       {
-        name: "Mauve",
-        hex: "#A8808A",
-      },
-      {
-        name: "Sage",
-        hex: "#A8B09A",
-      },
-      {
-        name: "Warm Brown",
-        hex: "#7A5A48",
+        name: "Maroon",
+        hex: "#6D1A2A",
       },
     ],
   },
 
-  invitationMessage:
-    "With immense joy and gratitude, together with our families, we warmly invite you to celebrate the beginning of our forever and share in the laughter, love and beautiful memories of our special day.",
+   invitationMessage:
+    "اللہ تعالیٰ کے فضل و کرم اور اپنے گھرانوں کی خوشیوں کے ساتھ، ہم آپ کو اپنے نکاح کی بابرکت تقریب میں شرکت کی دلی دعوت دیتے ہیں۔ آپ کی تشریف آوری اور دعائیں ہمارے لیے باعثِ مسرت ہوں گی۔ اللہ ہم سب کو اپنی رحمتوں اور برکتوں سے نوازے۔ آمین",
 
   quote:
-    "“Whatever our souls are made of, his and mine are the same.” — Emily Brontë",
-
+    "اور اس کی نشانیوں میں سے ہے کہ اس نے تمہارے لیے تم ہی میں سے جوڑے بنائے تاکہ تم ان سے سکون پاؤ، اور تمہارے درمیان محبت اور رحمت رکھ دی۔ (سورۃ الروم 30:21)",
   guestInformation: [
     {
       title: "Arrival",
-      body: "We kindly request our guests to arrive at least 20 minutes before the ceremony begins.",
+      body: "Guests are kindly requested to arrive by 1:00 PM. The Nikkah ceremony will begin at 1:30 PM sharp.",
     },
 
     {
       title: "Dress Code",
-      body: "Elegant semi-formal attire in soft earthy, burgundy, champagne and neutral tones is warmly encouraged.",
-    },
-
-    {
-      title: "Family",
-      body: "Families and children are warmly welcome to join us in celebrating this beautiful occasion.",
-    },
-
-    {
-      title: "Parking",
-      body: "Complimentary guest parking will be available at the venue. Venue staff will be present to assist you on arrival.",
+      body: "Elegant, modest attire in golden, cream, bronze and maroon tones is warmly encouraged.",
     },
 
     {
       title: "Photography",
-      body: "We would love for you to enjoy the ceremony with us. Kindly avoid flash photography during the vows.",
+      body: "We would love for you to be present in the moment. Kindly avoid flash photography during the Nikkah.",
     },
 
     {
       title: "Gifts",
-      body: "Your presence is the greatest gift we could ask for.",
+      body: "Your presence and prayers are the greatest gift we could ask for.",
     },
   ],
 
-  /** Optional background music */
-  musicSrc: "",
+  /** Optional background music: very light, slow Arabic instrumental (no lyrics). Add the file path/URL here. */
+   musicSrc: musicFile,
 
   footer: {
     signOff: "With Love & Gratitude,",
     thanks:
-      "We look forward to celebrating this beautiful beginning with you.",
+      "We look forward to celebrating this blessed beginning with you.",
   },
 } as const;
 

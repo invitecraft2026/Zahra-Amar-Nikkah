@@ -19,10 +19,10 @@ export function VenueSection() {
 
         <Reveal delay={0.1}>
           {/* Watercolor illustration - no frame, blends into the page */}
-          <div className="mt-8 flex justify-center">
+          <div className="-mt-[10%] -mb-[8%] flex justify-center">
             <img
               src={venueImg}
-              alt="Watercolor illustration of the wedding venue"
+              alt="Watercolor illustration of Anjuman-e-Mohammadi, the Nikkah venue"
               loading="lazy"
               width={1200}
               height={1044}
@@ -32,7 +32,7 @@ export function VenueSection() {
         </Reveal>
 
         <Reveal delay={0.2}>
-          <div className="mt-6 text-center">
+          <div className="relative text-center">
             {/* Venue name - deep burgundy */}
             <h3 className="text-lg font-semibold uppercase tracking-[0.2em] text-[#4d1f29]">
               {wedding.venue.name}

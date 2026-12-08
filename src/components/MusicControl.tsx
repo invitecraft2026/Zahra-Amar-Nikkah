@@ -2,37 +2,105 @@ import { useEffect, useRef, useState } from "react";
 
 import { wedding } from "@/config/wedding";
 
+/** Final volume (0 to 1). Keep it low so the music stays soft in the background */
+const TARGET_VOLUME = 0.35;
+/** How long the fade-in takes */
+const FADE_MS = 2500;
+
+type Timer = { current: number | undefined };
+
+function fadeIn(audio: HTMLAudioElement, timer: Timer) {
+  window.clearInterval(timer.current);
+  audio.volume = 0;
+  const step = TARGET_VOLUME / (FADE_MS / 100);
+  timer.current = window.setInterval(() => {
+    audio.volume = Math.min(TARGET_VOLUME, audio.volume + step);
+    if (audio.volume >= TARGET_VOLUME) window.clearInterval(timer.current);
+  }, 100);
+}
+
 /** Renders only when a music file is configured in src/config/wedding.ts */
 export function MusicControl() {
   const src = wedding.musicSrc;
   const audioRef = useRef<HTMLAudioElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const fadeTimer = useRef<number | undefined>(undefined);
   const [playing, setPlaying] = useState(false);
 
+  /** Auto-start when this component mounts (right after the envelope intro) */
   useEffect(() => {
-    const a = audioRef.current;
-    return () => a?.pause();
-  }, []);
+    const audio = audioRef.current;
+    if (!src || !audio) return;
+
+    let cancelled = false;
+    const events = ["pointerdown", "touchend", "click", "keydown"] as const;
+
+    const tryPlay = async () => {
+      try {
+        audio.volume = 0;
+        await audio.play();
+        fadeIn(audio, fadeTimer);
+        setPlaying(true);
+        return true;
+      } catch {
+        return false;
+      }
+    };
+
+    const removeListeners = () =>
+      events.forEach((e) => window.removeEventListener(e, onGesture));
+
+    // Fallback: if the browser blocks autoplay, start on the guest's first tap
+    function onGesture(e: Event) {
+      // Let the music button handle its own taps
+      if (buttonRef.current?.contains(e.target as Node)) return;
+      void tryPlay().then((ok) => {
+        if (ok) removeListeners();
+      });
+    }
+
+    void tryPlay().then((ok) => {
+      if (!ok && !cancelled) {
+        events.forEach((e) =>
+          window.addEventListener(e, onGesture, { passive: true }),
+        );
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      removeListeners();
+      window.clearInterval(fadeTimer.current);
+      audio.pause();
+    };
+  }, [src]);
 
   if (!src) return null;
 
   const toggle = () => {
-    const a = audioRef.current;
-    if (!a) return;
+    const audio = audioRef.current;
+    if (!audio) return;
     if (playing) {
-      a.pause();
+      window.clearInterval(fadeTimer.current);
+      audio.pause();
       setPlaying(false);
     } else {
-      void a
+      audio.volume = 0;
+      void audio
         .play()
-        .then(() => setPlaying(true))
+        .then(() => {
+          fadeIn(audio, fadeTimer);
+          setPlaying(true);
+        })
         .catch(() => setPlaying(false));
     }
   };
 
   return (
     <>
-      <audio ref={audioRef} src={src} loop preload="none" />
+      <audio ref={audioRef} src={src} loop preload="auto" />
       <button
+        ref={buttonRef}
         type="button"
         onClick={toggle}
         aria-label={playing ? "Pause music" : "Play music"}
