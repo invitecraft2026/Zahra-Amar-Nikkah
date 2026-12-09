@@ -13,6 +13,7 @@ export type WeddingEvent = {
   title: string;
   date: string;
   time: string;
+  description: string;
   venue: string;
   icon: "crescent" | "rings" | "lantern" | "dinner";
 };
@@ -32,7 +33,7 @@ export const wedding = {
     parents: "",
   },
 
-  initials: "Z & A",
+  initials: "W & I",
 
   /** Human readable date + time */
   date: "Saturday, 19 December 2026",
@@ -62,48 +63,46 @@ export const wedding = {
 
   events: [
     {
-      id: "nikkah",
-      title: "Nikkah Ceremony",
+      id: "arrival",
+      title: "Arrival",
       date: "Saturday, 19 December 2026",
-      time: "1:30 PM sharp (arrival at 1:00 PM)",
+      time: "1:00 PM",
+      description: "Guests arrive at the venue.",
+      venue: "Anjuman-e-Mohammadi, Gulberg III, Lahore",
+      icon: "lantern",
+    },
+    {
+      id: "nikah",
+      title: "Nikah Ceremony Begins",
+      date: "Saturday, 19 December 2026",
+      time: "1:30 PM",
+      description: "The Nikah ceremony starts.",
       venue: "Anjuman-e-Mohammadi, Gulberg III, Lahore",
       icon: "crescent",
     },
   ] satisfies WeddingEvent[],
 
-  dressCode: {
-    description:
-      "We invite you to celebrate with us in elegant, modest attire inspired by golden, cream, bronze and maroon tones.",
+    dressCode: {
+    style: "Elegant, Modest",
+    description: "We invite you to celebrate with us.",
 
     colors: [
-      {
-        name: "Cream",
-        hex: "#F5ECD7",
-      },
-      {
-        name: "Champagne Gold",
-        hex: "#D4AF37",
-      },
-      {
-        name: "Antique Gold",
-        hex: "#B8913A",
-      },
-      {
-        name: "Bronze",
-        hex: "#8C6239",
-      },
-      {
-        name: "Maroon",
-        hex: "#6D1A2A",
-      },
+      { name: "Cream", hex: "#F5ECD7" },
+      { name: "Champagne Gold", hex: "#D4AF37" },
+      { name: "Antique Gold", hex: "#B8913A" },
+      { name: "Bronze", hex: "#8C6239" },
+      { name: "Maroon", hex: "#6D1A2A" },
     ],
   },
 
    invitationMessage:
     "اللہ تعالیٰ کے فضل و کرم اور اپنے گھرانوں کی خوشیوں کے ساتھ، ہم آپ کو اپنے نکاح کی بابرکت تقریب میں شرکت کی دلی دعوت دیتے ہیں۔ آپ کی تشریف آوری اور دعائیں ہمارے لیے باعثِ مسرت ہوں گی۔ اللہ ہم سب کو اپنی رحمتوں اور برکتوں سے نوازے۔ آمین",
 
-  quote:
-    "اور اس کی نشانیوں میں سے ہے کہ اس نے تمہارے لیے تم ہی میں سے جوڑے بنائے تاکہ تم ان سے سکون پاؤ، اور تمہارے درمیان محبت اور رحمت رکھ دی۔ (سورۃ الروم 30:21)",
+quote:
+    "And of His signs is that He created for you from yourselves mates that you may find tranquillity in them; and He placed between you affection and mercy. Indeed in that are signs for a people who give thought.",
+
+
+  quoteSource: "Surah Ar-Rum 30:21",
   guestInformation: [
     {
       title: "Arrival",

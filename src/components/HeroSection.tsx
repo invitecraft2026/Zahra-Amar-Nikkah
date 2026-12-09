@@ -138,7 +138,7 @@ export function HeroSection({ start }: { start: boolean }) {
           </p>
 
           <StarDivider />
-
+{/* 
           <p
             className="font-medium uppercase tracking-luxe"
             style={{
@@ -148,13 +148,13 @@ export function HeroSection({ start }: { start: boolean }) {
             }}
           >
             {wedding.welcomeLine}
-          </p>
+          </p> */}
 
-          <h1
+                    <h1
             className="font-script whitespace-nowrap leading-[1.05]"
             style={{
               fontSize: "7cqw",
-              marginTop: "1.6cqw",
+              marginTop: "4cqw",
               color: MAROON,
             }}
           >
