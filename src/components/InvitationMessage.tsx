@@ -99,23 +99,21 @@ export function InvitationMessage() {
           </h3>
         </Reveal>
 
-        {/* Names only (no parents) */}
-        <Reveal delay={0.14}>
-          <p className="font-script mt-6 flex flex-wrap items-baseline justify-center gap-x-3 text-4xl leading-tight text-[#4d1f29] sm:text-5xl">
-            <span>{wedding.bride.firstName}</span>
-            <span className="text-2xl text-[#a7833d] sm:text-3xl">&amp;</span>
-            <span>{wedding.groom.firstName}</span>
-          </p>
-        </Reveal>
-
-        {/* Invitation text (shows only when text is added in wedding.ts) */}
+        {/* Invitation text */}
         {wedding.invitationMessage && (
-          <Reveal delay={0.2}>
+          <Reveal delay={0.14}>
             <p className="mx-auto mt-6 max-w-sm text-[0.95rem] leading-[1.8] text-[#513640] sm:text-base">
               {wedding.invitationMessage}
             </p>
           </Reveal>
         )}
+
+        {/* Bride's name */}
+        <Reveal delay={0.2}>
+          <p className="font-script mt-6 text-4xl leading-tight text-[#4d1f29] sm:text-5xl">
+            {wedding.bride.fullName}
+          </p>
+        </Reveal>
 
         {/* Quranic verse in English */}
         <Reveal delay={0.26}>

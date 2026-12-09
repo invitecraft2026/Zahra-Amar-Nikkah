@@ -83,7 +83,6 @@ export const wedding = {
   ] satisfies WeddingEvent[],
 
     dressCode: {
-    style: "Elegant, Modest",
     description: "We invite you to celebrate with us.",
 
     colors: [
@@ -95,9 +94,8 @@ export const wedding = {
     ],
   },
 
-   invitationMessage:
-    "اللہ تعالیٰ کے فضل و کرم اور اپنے گھرانوں کی خوشیوں کے ساتھ، ہم آپ کو اپنے نکاح کی بابرکت تقریب میں شرکت کی دلی دعوت دیتے ہیں۔ آپ کی تشریف آوری اور دعائیں ہمارے لیے باعثِ مسرت ہوں گی۔ اللہ ہم سب کو اپنی رحمتوں اور برکتوں سے نوازے۔ آمین",
-
+    invitationMessage:
+    "With hearts full of joy and gratitude, Mr. & Mrs. Syed Rafaqat Hussain request the honour of your presence at the Nikah ceremony of their beloved daughter.",
 quote:
     "And of His signs is that He created for you from yourselves mates that you may find tranquillity in them; and He placed between you affection and mercy. Indeed in that are signs for a people who give thought.",
 
