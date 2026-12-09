@@ -99,35 +99,22 @@ export function InvitationMessage() {
           </h3>
         </Reveal>
 
-        {/* Invitation text */}
-        {wedding.invitationMessage && (
-          <Reveal delay={0.14}>
-            <p className="mx-auto mt-6 max-w-sm text-[0.95rem] leading-[1.8] text-[#513640] sm:text-base">
-              {wedding.invitationMessage}
-            </p>
-          </Reveal>
-        )}
+        {/* Invitation sentence: parents' name in bold */}
+        <Reveal delay={0.14}>
+          <p className="mx-auto mt-6 max-w-sm text-[1.05rem] leading-[1.9] text-[#513640] sm:text-[1.15rem]">
+            {wedding.invitation.intro}{" "}
+            <strong className="font-bold text-[#4d1f29]">
+              {wedding.invitation.hosts}
+            </strong>{" "}
+            {wedding.invitation.body}
+          </p>
+        </Reveal>
 
-        {/* Bride's name, with her parents underneath */}
+        {/* Bride's name */}
         <Reveal delay={0.2}>
-          <div className="mt-5">
-            <p className="font-script text-4xl leading-tight text-[#4d1f29] sm:text-5xl">
-              {wedding.bride.fullName}
-            </p>
-
-            {wedding.bride.parentsNames && (
-              <div className="mt-4">
-                <p className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-[#a7833d]">
-                  {wedding.bride.parentsLabel}
-                </p>
-
-                {/* Bold look: script font plus a thin stroke (the font has no bold weight) */}
-                <p className="font-script mx-auto mt-1 max-w-xs text-[1.7rem] leading-snug text-[#4d1f29] [-webkit-text-stroke:0.5px_currentColor] sm:text-[2rem]">
-                  {wedding.bride.parentsNames}
-                </p>
-              </div>
-            )}
-          </div>
+          <p className="font-script mt-5 text-4xl leading-tight text-[#4d1f29] sm:text-5xl">
+            {wedding.bride.fullName}
+          </p>
         </Reveal>
 
         {/* Quranic verse in English */}

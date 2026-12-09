@@ -1,9 +1,7 @@
 /**
  * CENTRAL WEDDING CONFIGURATION
  * Every editable detail of the invitation lives here.
- * Couple: Syeda Wafa Zahra & Syed M. Irtaza Amar (Z & A)
- * 
- * 
+ * Couple: Syeda Wafa Zahra & Syed M. Irtaza Amar (W & I)
  */
 
 import musicFile from "@/assets/music.mp3";
@@ -22,17 +20,14 @@ export const wedding = {
   bride: {
     firstName: "Wafa",
     fullName: "Syeda Wafa Zahra",
-    /** Add parents' names when the client shares them, e.g. "Daughter of Mr. ... & Mrs. ..." */
-   parents: "",
-    /** Shown under her name in the invitation section */
-    parentsLabel: "Daughter of",
-    parentsNames: "Mr. & Mrs. Syed Rafaqat Hussain",
+    /** Optional line under her name in the hero, e.g. "Daughter of Mr. ... & Mrs. ..." */
+    parents: "",
   },
 
   groom: {
     firstName: "Irtaza",
     fullName: "Syed M. Irtaza Amar",
-    /** Add parents' names when the client shares them, e.g. "Son of Mr. ... & Mrs. ..." */
+    /** Optional line under his name in the hero, e.g. "Son of Mr. ... & Mrs. ..." */
     parents: "",
   },
 
@@ -61,7 +56,8 @@ export const wedding = {
   venue: {
     name: "Anjuman-e-Mohammadi",
     address: "94 E/1 Hali Road, Block E1, Gulberg III, Lahore, Pakistan",
-    mapsQuery: "Anjuman-e-Mohammadi, 94 E/1 Hali Road, Gulberg III, Lahore",
+    mapsQuery:
+      "Anjuman-e-Mohammadi, 94 E/1 Hali Road, Block E1, Gulberg III, Lahore",
   },
 
   events: [
@@ -85,7 +81,8 @@ export const wedding = {
     },
   ] satisfies WeddingEvent[],
 
-    dressCode: {
+  dressCode: {
+    style: "Elegant, Modest",
     description: "We invite you to celebrate with us.",
 
     colors: [
@@ -97,13 +94,19 @@ export const wedding = {
     ],
   },
 
-      invitationMessage:
-    "With hearts full of joy and gratitude, we request the honour of your presence at the Nikah ceremony of",
-quote:
+  /** Invitation sentence, split so the hosts' names can be bold */
+  invitation: {
+    intro: "With hearts full of joy and gratitude,",
+    hosts: "Mr. and Mrs. Syed Rafaqat Hussain",
+    body: "request the honour of your presence at the Nikah ceremony of",
+  },
+
+  /** Surah Ar-Rum 30:21 (Sahih International translation) */
+  quote:
     "And of His signs is that He created for you from yourselves mates that you may find tranquillity in them; and He placed between you affection and mercy. Indeed in that are signs for a people who give thought.",
 
-
   quoteSource: "Surah Ar-Rum 30:21",
+
   guestInformation: [
     {
       title: "Arrival",
@@ -126,8 +129,8 @@ quote:
     },
   ],
 
-  /** Optional background music: very light, slow Arabic instrumental (no lyrics). Add the file path/URL here. */
-   musicSrc: musicFile,
+  /** Background music: very light, slow Arabic instrumental (no lyrics) */
+  musicSrc: musicFile,
 
   footer: {
     signOff: "With Love & Gratitude,",
