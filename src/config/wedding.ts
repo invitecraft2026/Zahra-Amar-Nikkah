@@ -23,7 +23,10 @@ export const wedding = {
     firstName: "Wafa",
     fullName: "Syeda Wafa Zahra",
     /** Add parents' names when the client shares them, e.g. "Daughter of Mr. ... & Mrs. ..." */
-    parents: "",
+   parents: "",
+    /** Shown under her name in the invitation section */
+    parentsLabel: "Daughter of",
+    parentsNames: "Mr. & Mrs. Syed Rafaqat Hussain",
   },
 
   groom: {
@@ -94,8 +97,8 @@ export const wedding = {
     ],
   },
 
-    invitationMessage:
-    "With hearts full of joy and gratitude, Mr. & Mrs. Syed Rafaqat Hussain request the honour of your presence at the Nikah ceremony of their beloved daughter.",
+      invitationMessage:
+    "With hearts full of joy and gratitude, we request the honour of your presence at the Nikah ceremony of",
 quote:
     "And of His signs is that He created for you from yourselves mates that you may find tranquillity in them; and He placed between you affection and mercy. Indeed in that are signs for a people who give thought.",
 

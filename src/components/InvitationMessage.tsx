@@ -108,11 +108,26 @@ export function InvitationMessage() {
           </Reveal>
         )}
 
-        {/* Bride's name */}
+        {/* Bride's name, with her parents underneath */}
         <Reveal delay={0.2}>
-          <p className="font-script mt-6 text-4xl leading-tight text-[#4d1f29] sm:text-5xl">
-            {wedding.bride.fullName}
-          </p>
+          <div className="mt-5">
+            <p className="font-script text-4xl leading-tight text-[#4d1f29] sm:text-5xl">
+              {wedding.bride.fullName}
+            </p>
+
+            {wedding.bride.parentsNames && (
+              <div className="mt-4">
+                <p className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-[#a7833d]">
+                  {wedding.bride.parentsLabel}
+                </p>
+
+                {/* Bold look: script font plus a thin stroke (the font has no bold weight) */}
+                <p className="font-script mx-auto mt-1 max-w-xs text-[1.7rem] leading-snug text-[#4d1f29] [-webkit-text-stroke:0.5px_currentColor] sm:text-[2rem]">
+                  {wedding.bride.parentsNames}
+                </p>
+              </div>
+            )}
+          </div>
         </Reveal>
 
         {/* Quranic verse in English */}
